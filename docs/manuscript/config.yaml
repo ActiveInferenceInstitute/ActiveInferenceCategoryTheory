@@ -1,0 +1,25 @@
+paper:
+  title: Mapping Category Theory Concepts onto a Finite Active Inference Teaching
+    Model
+  subtitle: A worked perception exercise and the limits of the correspondence
+authors:
+- name: Active Inference Institute
+publication:
+  repository_url: https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory
+  release_status: unreleased
+metadata:
+  language: en
+  license: CC0-1.0
+keywords:
+- category theory
+- active inference
+- education
+- Bayesian perception
+manuscript_dir: docs/manuscript
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false

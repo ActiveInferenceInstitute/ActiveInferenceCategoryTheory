@@ -1,21 +1,21 @@
 # GNN materials and conformance
 
-The [`gnn/`](../gnn/README.md) folder supports the *Map the model* activity in
-the [Connections unit](../IntroAdventureSyllabus.md#connections) of the syllabus.
+The [`gnn/`](../../gnn/README.md) folder supports the *Map the model* activity in
+the [Connections unit](../../IntroAdventureSyllabus.md#connections) of the syllabus.
 It holds exactly one GNN model source plus a walk-through:
 
 | File | Role |
 | --- | --- |
-| [`gnn/README.md`](../gnn/README.md) | Orientation to the activity and the verification result. |
-| [`gnn/learner_perception_model.md`](../gnn/learner_perception_model.md) | The model: a two-state perception model of the reader, written in GNN section order. |
-| [`gnn/map_the_model.template.md`](../gnn/map_the_model.template.md) | The exercise: a starting category-theory-to-GNN correspondence, a hand-worked perception update, and how to run your own model. |
+| [`gnn/README.md`](../../gnn/README.md) | Orientation to the activity and the verification result. |
+| [`gnn/learner_perception_model.md`](../../gnn/learner_perception_model.md) | The model: a two-state perception model of the reader, written in GNN section order. |
+| [`gnn/map_the_model.template.md`](../../gnn/map_the_model.template.md) | The exercise: a starting category-theory-to-GNN correspondence, a hand-worked perception update, and how to run your own model. |
 
-[`../.github/GNN.md`](../.github/GNN.md) is the pointer that records what the
+[`../../.github/GNN.md`](../../.github/GNN.md) is the pointer that records what the
 conformance step parses and why the model is not named `*.gnn.md`.
 
 ## The pin
 
-The upstream parser is pinned in [`../.github/gnn-pin.json`](../.github/gnn-pin.json),
+The upstream parser is pinned in [`../../.github/gnn-pin.json`](../../.github/gnn-pin.json),
 a curated pin rather than a lockfile. Its schema is `gnn-importer-pin/v1` and it
 records:
 
@@ -40,7 +40,7 @@ all three outcomes. In CI `setup`, `docs`, `tests`, and `gnn` are steps of the
 `gate` job, the last named `gnn conformance (pinned)`.
 
 Change the pin only when the conformance target intentionally moves, and
-re-verify the model afterwards: [`../.github/AUTOMATION.md`](../.github/AUTOMATION.md)
+re-verify the model afterwards: [`../../.github/AUTOMATION.md`](../../.github/AUTOMATION.md)
 records that editing rule.
 
 ## Why the walk-through is named `*.template.md`
@@ -80,8 +80,8 @@ posteriors were checked independently against the parameterization in
 ## License
 
 These materials are dedicated to the public domain under
-[CC0 1.0](../LICENSE), like the rest of the repository, per
-[CONTRIBUTING.md](../CONTRIBUTING.md). The GNN file format belongs to the GNN
+[CC0 1.0](../../LICENSE), like the rest of the repository, per
+[CONTRIBUTING.md](../../CONTRIBUTING.md). The GNN file format belongs to the GNN
 project (MIT-licensed); the specification here is original to this repository.
 
 ## Pin admission boundary
