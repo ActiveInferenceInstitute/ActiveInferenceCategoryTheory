@@ -111,4 +111,4 @@ They also disagreed about a version: the conformance job resolved PyYAML to a la
 
 Check time did not move: repeated runs vary by more than any difference, and the index check added after the change cost less than run-to-run noise.
 
-See [`run-guide.md`](run-guide.md) for what each arm checks.
+See [`run-guide.md`](guides/run-guide.md) for what each arm checks.

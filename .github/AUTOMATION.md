@@ -26,9 +26,9 @@ There is no application code here; the checks are thin Python scripts, and
 ./run.sh gnn     # parse + type-check against the pinned parser
 ```
 
-[`../docs/run-guide.md`](../docs/run-guide.md) lists every arm,
-[`../docs/validation.md`](../docs/validation.md) explains the offline checks, and
-[`../docs/gnn-materials.md`](../docs/gnn-materials.md) explains the conformance
+[`../docs/guides/run-guide.md`](../docs/guides/run-guide.md) lists every arm,
+[`../docs/guides/validation.md`](../docs/guides/validation.md) explains the offline checks, and
+[`../docs/reference/gnn-materials.md`](../docs/reference/gnn-materials.md) explains the conformance
 check.
 
 ## Editing rules

@@ -1,9 +1,9 @@
 # Run guide
 
-[`../run.sh`](../run.sh) is the single entry point for every check in this
+[`../../run.sh`](../../run.sh) is the single entry point for every check in this
 repository. Each arm it exposes is the exact command CI runs; the workflow in
-[`../.github/workflows/docs.yml`](../.github/workflows/docs.yml) invokes
-`./run.sh` and holds no second copy of a command.
+[`../../.github/workflows/docs.yml`](../../.github/workflows/docs.yml) invokes
+`../run.sh` and holds no second copy of a command.
 
 There are no `lint` or `type` arms. The repository ships documentation and
 metadata, and the Python gate scripts are its executable surface. The `tests`
@@ -17,19 +17,19 @@ stubs the pinned parser, so it needs no wheel and no network.
 | `docs` | `./run.sh docs` | All three offline checks below, in one pass. | No |
 | `links` | `./run.sh links` | Every relative Markdown link and image target resolves inside the repository. | No |
 | `metadata` | `./run.sh metadata` | Every tracked YAML file and `CITATION.cff` parses; the required CFF keys exist. | No |
-| `index` | `./run.sh index` | Every tracked Markdown document appears in [`documentation-index.md`](documentation-index.md). | No |
+| `index` | `./run.sh index` | Every tracked Markdown document appears in [`documentation-index.md`](../documentation-index.md). | No |
 | `tests` | `./run.sh tests` | Hermetic pin-admission, tracked-link, measurement, and literal GNN-result contracts; no real parser qualification. | No |
 | `gnn` | `./run.sh gnn` | `gnn/learner_perception_model.md` parses and type-checks against the already provisioned pinned parser. | No |
-| `setup` | `./run.sh setup` | Validates the pin record, then installs [`../.github/requirements-gate.txt`](../.github/requirements-gate.txt) and the parser pinned in [`../.github/gnn-pin.json`](../.github/gnn-pin.json). | Yes |
+| `setup` | `./run.sh setup` | Validates the pin record, then installs [`../../.github/requirements-gate.txt`](../../.github/requirements-gate.txt) and the parser pinned in [`../../.github/gnn-pin.json`](../../.github/gnn-pin.json). | Yes |
 | `all` | `./run.sh all` | `docs`, `tests`, then `gnn`. | As above |
-| `measure` | `./run.sh measure` | Refreshes the current receipt in [`arm-runtimes.md`](arm-runtimes.md); `--check` validates the receipts and re-renders without running anything. | Refresh only |
+| `measure` | `./run.sh measure` | Refreshes the current receipt in [`arm-runtimes.md`](../arm-runtimes.md); `--check` validates the receipts and re-renders without running anything. | Refresh only |
 
 The offline `docs` arm needs one wheel, `pyyaml==6.0.2`; the `tests` arm needs
 nothing beyond the standard library. The conformance arm exits with code 2 and a
 pointer to `./run.sh setup` when the pinned parser is missing, so a missing
 environment is never mistaken for a failed model.
 
-`./run.sh` runs `python3` from `PATH`; set `PYTHON=/path/to/python` to override it.
+`../run.sh` runs `python3` from `PATH`; set `PYTHON=/path/to/python` to override it.
 
 ## What CI runs
 
@@ -49,9 +49,9 @@ environment, and dependency install.
 ## Measurement
 
 Every measured number — each arm's wall time and the one-time two-job baseline —
-lives in [`arm-runtimes.md`](arm-runtimes.md). That file carries two JSON receipts
+lives in [`arm-runtimes.md`](../arm-runtimes.md). That file carries two JSON receipts
 and is rendered from them by
-[`../.github/scripts/measure_arms.py`](../.github/scripts/measure_arms.py); prose
+[`../../.github/scripts/measure_arms.py`](../../.github/scripts/measure_arms.py); prose
 here and elsewhere links to it instead of repeating a number.
 
 `./run.sh measure` refreshes the current receipt by running the arms.
@@ -65,8 +65,8 @@ so its numbers cannot be re-measured.
 
 - [`validation.md`](validation.md) — what each offline check does and how to
   reproduce a failure.
-- [`gnn-materials.md`](gnn-materials.md) — the pinned revision and the model.
-- [`../.github/AUTOMATION.md`](../.github/AUTOMATION.md) — the automation folder guide.
+- [`gnn-materials.md`](../reference/gnn-materials.md) — the pinned revision and the model.
+- [`../../.github/AUTOMATION.md`](../../.github/AUTOMATION.md) — the automation folder guide.
 
 ## Measurement outcome and interpreter contract
 
