@@ -59,13 +59,13 @@ artifacts:
 - path: docs/README.md
   kind: doc
   description: Documentation index for the repository.
-- path: docs/repository-layout.md
+- path: docs/reference/repository-layout.md
   kind: doc
   description: Map of the tracked tree and its source-versus-generated status.
-- path: docs/gnn-materials.md
+- path: docs/reference/gnn-materials.md
   kind: doc
   description: The GNN model, walk-through, and pinned conformance workflow.
-- path: docs/validation.md
+- path: docs/guides/validation.md
   kind: doc
   description: The offline documentation gate and how to run it.
 provenance:

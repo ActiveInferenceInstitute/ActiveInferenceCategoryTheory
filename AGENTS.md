@@ -18,7 +18,7 @@ Active Inference & Category Theory — an Active Inference Institute repository 
 ## Tasks
 
 Every check is an arm of [`run.sh`](run.sh); the workflow calls the same arms and
-holds no copy of a command. See [`docs/run-guide.md`](docs/run-guide.md).
+holds no copy of a command. See [`docs/guides/run-guide.md`](docs/guides/run-guide.md).
 
 | Task | Command | Working directory | Network |
 | --- | --- | --- | --- |
