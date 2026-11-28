@@ -43,9 +43,9 @@ python3 -m pip install pyyaml==6.0.2
 ./run.sh docs
 ```
 
-[`docs/run-guide.md`](docs/run-guide.md) lists every arm and
+[`docs/guides/run-guide.md`](docs/guides/run-guide.md) lists every arm and
 [`docs/arm-runtimes.md`](docs/arm-runtimes.md) holds the measured wall time of
-each; [`docs/validation.md`](docs/validation.md) explains what the gate checks.
+each; [`docs/guides/validation.md`](docs/guides/validation.md) explains what the gate checks.
 
 ## Education contract
 

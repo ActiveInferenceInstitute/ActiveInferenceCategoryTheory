@@ -261,7 +261,7 @@ def render(receipt: dict, baseline: dict) -> str:
     lines += [""]
     for paragraph in baseline["note"]:
         lines += [paragraph, ""]
-    lines += ["See [`run-guide.md`](run-guide.md) for what each arm checks.", ""]
+    lines += ["See [`run-guide.md`](guides/run-guide.md) for what each arm checks.", ""]
     return "\n".join(lines)
 
 

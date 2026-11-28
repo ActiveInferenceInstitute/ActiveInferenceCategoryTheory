@@ -15,4 +15,4 @@ model exists.
 
 Provision the parser with `./run.sh setup` before running the arm locally; without
 it the arm exits with code 2 instead of reporting a model failure. See
-[`../docs/gnn-materials.md`](../docs/gnn-materials.md) for the full description.
+[`../docs/reference/gnn-materials.md`](../docs/reference/gnn-materials.md) for the full description.
