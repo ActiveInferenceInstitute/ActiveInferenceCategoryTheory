@@ -22,8 +22,8 @@ records:
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.1.0` |
-| `revision` | `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` |
+| `tag` | `v5.2.0` |
+| `revision` | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
 | `recorded` | `2026-11-16` |
 
 `./run.sh setup` validates the pin record (repository, tag shape, 40-hex
