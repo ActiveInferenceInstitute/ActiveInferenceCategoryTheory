@@ -13,7 +13,7 @@ There is no application code here; the checks are thin Python scripts, and
 | [`scripts/setup_gate.py`](scripts/setup_gate.py) | Validates the pin record, then installs `requirements-gate.txt` and the parser pinned in `gnn-pin.json`. |
 | [`scripts/measure_arms.py`](scripts/measure_arms.py) | Measures each arm and writes the receipts and rendered tables in [`../docs/arm-runtimes.md`](../docs/arm-runtimes.md); `--check` validates the receipts and re-renders without running an arm. |
 | [`requirements-gate.txt`](requirements-gate.txt) | The one dependency set the `docs` and `gnn` arms share; the `tests` arm needs none. |
-| [`gnn-pin.json`](gnn-pin.json) | The pinned Generalized Notation Notation revision, schema `gnn-importer-pin/v1`: tag `v5.2.0`, commit `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`, recorded `2026-11-28`. |
+| [`gnn-pin.json`](gnn-pin.json) | The pinned Generalized Notation Notation revision, schema `gnn-importer-pin/v1`: tag `v5.2.1`, commit `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`, recorded `2026-11-29`. |
 | [`dependabot.yml`](dependabot.yml) | Dependabot configuration for GitHub Actions updates. |
 | [`GNN.md`](GNN.md) | Pointer to the pinned GNN conformance check: the model source it validates and why that file is not named `*.gnn.md`. |
 

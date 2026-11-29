@@ -22,9 +22,9 @@ records:
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.2.0` |
-| `revision` | `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` |
-| `recorded` | `2026-11-16` |
+| `tag` | `v5.2.1` |
+| `revision` | `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca` |
+| `recorded` | `2026-11-29` |
 
 `./run.sh setup` validates the pin record (repository, tag shape, 40-hex
 revision) before it installs anything, then installs exactly that revision;
