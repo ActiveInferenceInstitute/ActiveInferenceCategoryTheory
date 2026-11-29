@@ -4,8 +4,8 @@ The conformance check is the `./run.sh gnn` arm of [`../run.sh`](../run.sh), run
 in CI as the step `gnn conformance (pinned)` inside the `gate` job of
 `.github/workflows/docs.yml`. It reads `.github/gnn-pin.json` — schema
 `gnn-importer-pin/v1` — which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
-(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`, recorded `2026-11-29`).
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.3.0`
+(`8db7dab691a9707854f7aa9622b3e2c269383332`, recorded `2026-11-29`).
 
 The check asserts the installed `gnn.__version__` matches the pin's `tag`, then
 parses and type-checks the repository's model declaration,
