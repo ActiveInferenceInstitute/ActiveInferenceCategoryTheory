@@ -29,31 +29,39 @@ the walk-through keeps that boundary explicit.
 
 ## Verification
 
-The shipped specification was parsed and type-checked by the GNN implementation
-at commit `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` (v5.1.0). The repository's
-`gnn conformance (pinned)` CI step (`./run.sh gnn`) installs that revision from
-[`.github/gnn-pin.json`](../.github/gnn-pin.json), parses
-`learner_perception_model.md`, and runs the GNN type checker with `strict=True`; the
-job requires the checker to return `True` (a `2` or `False` fails it).
+The repository currently pins GNN `v5.2.1` at
+`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`.
+Run `./run.sh setup` to provision the parser named by the
+[pin](../.github/gnn-pin.json), then run `./run.sh gnn`. The conformance check
+parses `learner_perception_model.md` and requires a `True` verdict from the
+strict GNN type checker.
 
-The equivalent full-pipeline check is:
+To inspect the parser and checker artifacts, use a separate checkout of
+[GNN v5.2.1](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca).
+From that checkout, point `CATEGORY_GNN_MODELS` to this repository's `gnn/`
+directory and write the results to a temporary directory.
 
 ```bash
-python src/gnn/main.py --only-steps "3,5" \
-  --target-dir path/to/ActiveInferenceCategoryTheory/gnn \
-  --output-dir output
+uv sync --frozen --python 3.14
+CATEGORY_GNN_MODELS=/absolute/path/to/ActiveInferenceCategoryTheory/gnn
+category_gnn_output=$(mktemp -d)
+uv run --frozen --no-sync python src/gnn/main.py --only-steps "3,5" \
+  --target-dir "$CATEGORY_GNN_MODELS" --output-dir "$category_gnn_output"
 ```
 
-Result of that manual full-pipeline run (not produced by the CI or `./run.sh gnn`
-job), pointed at this directory: step 3 parsed 1 file with 0
-failures and serialized 22 formats; step 5 reported the model valid with 0
-errors, 0 warnings and 21 parameters. The hand-computed posteriors in the
-walk-through were re-checked independently against the parameterization in the
-file.
+Open `3_gnn_output/gnn_processing_results.json` under the output directory
+and confirm it lists the learner model. Step 5 checks the declared dimensions
+and consistency. Compare the two hand-computed posteriors in the exercise
+with the model's likelihood matrix and prior.
+
+The earlier manual GNN v5.1.0 run at
+`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` parsed one model and serialized 22
+formats. Its type checker reported zero errors, zero warnings and 21 parameters.
 
 ## License
 
 These materials are dedicated to the public domain under
 [CC0 1.0](../LICENSE), like the rest of this repository, per
-[CONTRIBUTING.md](../CONTRIBUTING.md). The GNN file format belongs to the GNN
-project (MIT-licensed); the specification here is original to this repository.
+[CONTRIBUTING.md](../CONTRIBUTING.md). The model specification here is original
+to this repository. The upstream GNN v5.2.1 source uses
+[CC BY-NC-SA 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/LICENSE.md).
