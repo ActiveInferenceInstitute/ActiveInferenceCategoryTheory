@@ -97,27 +97,18 @@ the place for the caveats your teacher-self will need in six months.
 
 ## 5. Run it
 
-The format is executable. From a clone of the GNN repository, steps 3 and 5
-parse and type-check a directory of specifications:
-
-```bash
-python src/gnn/main.py --only-steps "3,5" --target-dir path/to/gnn --output-dir output
-```
-
-The specification shipped here was checked that way against the GNN v5.1.0
-implementation (commit `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`): pointed at
-this directory, step 3 parsed 1 model file and serialized 22 formats with no
-parse failures, and step 5 reported the model valid with 0 errors, 0 warnings
-and 21 parameters.
+Use the [pinned verification commands](README.md#verification) to parse and
+type-check the learner model. To check your own model, point the same pipeline
+command at a scratch directory containing your specification. Inspect the
+Step 3 receipt for its file name and the Step 5 result for any errors before
+comparing your posteriors with the exercise.
 
 ## Provenance and license
 
 The model here is original to this repository and, like the rest of it, is
 dedicated to the public domain under [CC0 1.0](../LICENSE). The file format
-follows the exemplar corpus of the GNN project
-([Generalized_Notation_Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation)),
-which the examples above were verified against; the GNN project is MIT-licensed
-and is cited above rather than copied. The model being mapped is St Clere
+follows the GNN project's notation. The upstream source is cited in the
+[verification and licensing guide](README.md#license). The model being mapped is St Clere
 Smithe's
 [*Mathematical Foundations for a Compositional Account of the Bayesian
 Brain*](https://arxiv.org/abs/2212.12538), not the specification file here.
