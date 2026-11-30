@@ -13,6 +13,8 @@ Active Inference & Category Theory — an Active Inference Institute repository 
 - Documentation lives in [`docs/`](docs/README.md) (index, repository layout,
   GNN workflow, validation) and in [`gnn/`](gnn/README.md); the curriculum is
   [`IntroAdventureSyllabus.md`](IntroAdventureSyllabus.md).
+- The [manuscript guide](docs/manuscript/README.md) identifies the source and
+  explains how to render the companion paper.
 - Prefer small, verified changes; run the declared tasks before handing work back.
 
 ## Tasks

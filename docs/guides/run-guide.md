@@ -3,7 +3,7 @@
 [`../../run.sh`](../../run.sh) is the single entry point for every check in this
 repository. Each arm it exposes is the exact command CI runs; the workflow in
 [`../../.github/workflows/docs.yml`](../../.github/workflows/docs.yml) invokes
-`../run.sh` and holds no second copy of a command.
+`./run.sh` and holds no second copy of a command.
 
 There are no `lint` or `type` arms. The repository ships documentation and
 metadata, and the Python gate scripts are its executable surface. The `tests`
@@ -29,7 +29,8 @@ nothing beyond the standard library. The conformance arm exits with code 2 and a
 pointer to `./run.sh setup` when the pinned parser is missing, so a missing
 environment is never mistaken for a failed model.
 
-`../run.sh` runs `python3` from `PATH`; set `PYTHON=/path/to/python` to override it.
+From the repository root, `./run.sh` runs `python3` from `PATH`. Set
+`PYTHON=/path/to/python` to override it.
 
 ## What CI runs
 
