@@ -59,30 +59,25 @@ the pipeline invocation.
 ./run.sh gnn     # parse + type-check (strict); prints gnn-version, result, type-checker-result
 ```
 
-Without `setup`, the arm exits with code 2 and says the parser is missing, so a
-missing environment is never reported as a model failure. CI is the only place
-the check runs automatically; a documentation-only change does not require it.
+If the pinned parser is unavailable, `./run.sh gnn` reports it missing and
+exits with code 2. The docs and hermetic test arms can run independently. To
+inspect parser output for the current pin, follow the [upstream steps 3 and 5
+instructions](../../gnn/README.md#verification).
 
-To run the upstream pipeline directly from a clone of the GNN repository, steps
-3 and 5 parse and type-check a directory of specifications:
+### Historical GNN v5.1.0 run
 
-```bash
-python src/gnn/main.py --only-steps "3,5" --target-dir path/to/gnn --output-dir output
-```
-
-Pointed at `gnn/`, a manual run of that full pipeline command (not the CI or
-`./run.sh gnn` job, which checks only parse, syntax and type-check outcomes) parsed
-one model file and serialized 22 formats with no parse failures, and reported the
-model valid with 0 errors, 0 warnings, and 21 parameters. The walk-through quotes those counts, and its hand-computed
-posteriors were checked independently against the parameterization in
-`learner_perception_model.md`.
+A manual run at `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf` parsed one model,
+serialized 22 formats without parse failures, and reported zero errors, zero
+warnings and 21 parameters. The exercise’s hand-computed posteriors were checked
+independently against [`learner_perception_model.md`](../../gnn/learner_perception_model.md).
 
 ## License
 
 These materials are dedicated to the public domain under
 [CC0 1.0](../../LICENSE), like the rest of the repository, per
-[CONTRIBUTING.md](../../CONTRIBUTING.md). The GNN file format belongs to the GNN
-project (MIT-licensed); the specification here is original to this repository.
+[CONTRIBUTING.md](../../CONTRIBUTING.md). The model specification is original to
+this repository. The source for pinned GNN v5.3.0 uses
+[CC BY-NC-SA 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/8db7dab691a9707854f7aa9622b3e2c269383332/LICENSE.md).
 
 ## Pin admission boundary
 
