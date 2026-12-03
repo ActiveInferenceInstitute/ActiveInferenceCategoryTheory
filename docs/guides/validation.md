@@ -50,7 +50,7 @@ are not fetched: the verdict must not depend on third-party availability.
 The gate's only dependency is PyYAML, and it needs no network:
 
 ```bash
-python3 -m pip install pyyaml==6.0.2
+python3 -m pip install pyyaml==6.0.4
 ./run.sh docs
 ```
 
