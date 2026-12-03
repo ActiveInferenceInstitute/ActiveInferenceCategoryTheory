@@ -22,9 +22,9 @@ records:
 | Field | Value |
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
-| `tag` | `v5.4.0` |
-| `revision` | `e2bba8ae2bb5c656558a59cfa5927229f3f4e436` |
-| `recorded` | `2026-11-30` |
+| `tag` | `v5.4.1` |
+| `revision` | `1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91` |
+| `recorded` | `2026-12-02` |
 
 `./run.sh setup` validates the pin record (repository, tag shape, 40-hex
 revision) before it installs anything, then installs exactly that revision;
@@ -76,10 +76,10 @@ independently against [`learner_perception_model.md`](../../gnn/learner_percepti
 These materials are dedicated to the public domain under
 [CC0 1.0](../../LICENSE), like the rest of the repository, per
 [CONTRIBUTING.md](../../CONTRIBUTING.md). The model specification is original to
-this repository. The source for pinned GNN v5.4.0 is licensed under
-[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/LICENSE) for its tooling and
-[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/LICENSES/CC-BY-4.0.txt) for its specification and documentation
-(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/NOTICE)).
+this repository. The source for pinned GNN v5.4.1 is licensed under
+[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/LICENSE) for its tooling and
+[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/LICENSES/CC-BY-4.0.txt) for its specification and documentation
+(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/NOTICE)).
 
 ## Pin admission boundary
 
