@@ -24,7 +24,7 @@ stubs the pinned parser, so it needs no wheel and no network.
 | `all` | `./run.sh all` | `docs`, `tests`, then `gnn`. | As above |
 | `measure` | `./run.sh measure` | Refreshes the current receipt in [`arm-runtimes.md`](../arm-runtimes.md); `--check` validates the receipts and re-renders without running anything. | Refresh only |
 
-The offline `docs` arm needs one wheel, `pyyaml==6.0.2`; the `tests` arm needs
+The offline `docs` arm needs one wheel, `pyyaml==6.0.4`; the `tests` arm needs
 nothing beyond the standard library. The conformance arm exits with code 2 and a
 pointer to `./run.sh setup` when the pinned parser is missing, so a missing
 environment is never mistaken for a failed model.
