@@ -39,7 +39,7 @@ does-not-exist.md` is followed by `##[error]Process completed with exit code 1.`
 Reproduce it locally — the offline arm's only dependency is PyYAML:
 
 ```bash
-python3 -m pip install pyyaml==6.0.2
+python3 -m pip install pyyaml==6.0.4
 ./run.sh docs
 ```
 
