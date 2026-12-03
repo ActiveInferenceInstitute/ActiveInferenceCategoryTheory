@@ -36,7 +36,7 @@ holds no copy of a command. See [`docs/guides/run-guide.md`](docs/guides/run-gui
 The `docs` arm checks relative Markdown links and images, tracked YAML, the
 `CITATION.cff` metadata fields, and that every tracked Markdown document appears
 in [`docs/documentation-index.md`](docs/documentation-index.md). Its only
-dependency is PyYAML (`python3 -m pip install pyyaml==6.0.2`); it needs no
+dependency is PyYAML (`python3 -m pip install pyyaml==6.0.4`); it needs no
 network and no Lean toolchain. The `tests` arm runs the gate scripts' unit tests
 with the GNN parser isolated, so it needs only the standard library. The `gnn`
 arm validates `gnn/learner_perception_model.md` against the parser pinned in

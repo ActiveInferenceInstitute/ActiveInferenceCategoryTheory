@@ -212,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
             import yaml  # noqa: F401 - preflight for the documented dependency
         except ImportError:
             print(
-                "the metadata check needs PyYAML: python3 -m pip install pyyaml==6.0.2",
+                "the metadata check needs PyYAML: python3 -m pip install pyyaml==6.0.4",
                 file=sys.stderr,
             )
             return 2
