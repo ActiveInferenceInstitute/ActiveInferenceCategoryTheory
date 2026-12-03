@@ -29,15 +29,15 @@ the walk-through keeps that boundary explicit.
 
 ## Verification
 
-The repository currently pins GNN `v5.4.0` at
-`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`.
+The repository currently pins GNN `v5.4.1` at
+`1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91`.
 Run `./run.sh setup` to provision the parser named by the
 [pin](../.github/gnn-pin.json), then run `./run.sh gnn`. The conformance check
 parses `learner_perception_model.md` and requires a `True` verdict from the
 strict GNN type checker.
 
 To inspect the parser and checker artifacts, use a separate checkout of
-[GNN v5.4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e2bba8ae2bb5c656558a59cfa5927229f3f4e436).
+[GNN v5.4.1](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91).
 From that checkout, point `CATEGORY_GNN_MODELS` to this repository's `gnn/`
 directory and write the results to a temporary directory.
 
@@ -63,7 +63,7 @@ formats. Its type checker reported zero errors, zero warnings and 21 parameters.
 These materials are dedicated to the public domain under
 [CC0 1.0](../LICENSE), like the rest of this repository, per
 [CONTRIBUTING.md](../CONTRIBUTING.md). The model specification here is original
-to this repository. The upstream GNN v5.4.0 source is licensed under
-[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/LICENSE) for its tooling and
-[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/LICENSES/CC-BY-4.0.txt) for its specification and documentation
-(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/NOTICE)).
+to this repository. The upstream GNN v5.4.1 source is licensed under
+[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/LICENSE) for its tooling and
+[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/LICENSES/CC-BY-4.0.txt) for its specification and documentation
+(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1b21e17a2f0b70857d8dfbdd65ee5fe7f015ae91/NOTICE)).
