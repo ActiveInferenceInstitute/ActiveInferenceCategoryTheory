@@ -9,9 +9,15 @@ in CI as the step `gnn conformance (pinned)` inside the `gate` job of
 
 The check asserts the installed `gnn.__version__` matches the pin's `tag`, then
 parses and type-checks the repository's model declaration,
-`gnn/learner_perception_model.md`. That file is not named `.gnn.md`; this pointer
-records the existing bespoke validation, not a claim that a second canonical
-model exists.
+`gnn/learner_perception_model.md`. That file is not named `.gnn.md`, so the pin lists it in
+`spec_files`; GNN's shared reader then validates exactly that file:
+
+```sh
+python -m gnn.importers check --repo . --require-pointer --typecheck
+```
+
+This pointer records the existing bespoke validation, not a claim that a second
+canonical model exists.
 
 Provision the parser with `./run.sh setup` before running the arm locally; without
 it the arm exits with code 2 instead of reporting a model failure. See

@@ -25,6 +25,7 @@ records:
 | `tag` | `v6.0.0` |
 | `revision` | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` |
 | `recorded` | `2026-12-06` |
+| `spec_files` | `gnn/learner_perception_model.md` |
 
 `./run.sh setup` validates the pin record (repository, tag shape, 40-hex
 revision) before it installs anything, then installs exactly that revision;
