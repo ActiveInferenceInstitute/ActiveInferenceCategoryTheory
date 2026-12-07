@@ -34,6 +34,12 @@ From the repository root, `./run.sh` runs `python3` from `PATH`. Set
 
 ## What CI runs
 
+Hosted GitHub Actions is currently unavailable for the Institute's GitHub
+organization, so this workflow does not run. Until it returns, run
+`./run.sh setup` and then `./run.sh all` locally on the exact PR head; that run
+is the evidence for a change. The rest of this section describes the workflow
+as it runs once hosted Actions is back.
+
 `.github/workflows/docs.yml` defines one job, `gate` (display name `docs gate`),
 with one checkout, one `setup-python-uv` interpreter, one virtual environment,
 and one install for all three checks. Its steps are `./run.sh setup`, then

@@ -21,6 +21,9 @@ Active Inference & Category Theory — an Active Inference Institute repository 
 
 Every check is an arm of [`run.sh`](run.sh); the workflow calls the same arms and
 holds no copy of a command. See [`docs/guides/run-guide.md`](docs/guides/run-guide.md).
+Hosted GitHub Actions is currently unavailable for the organization, so the
+workflow does not run: `./run.sh setup` then `./run.sh all`, run locally on the
+exact PR head, is the evidence for a change.
 
 | Task | Command | Working directory | Network |
 | --- | --- | --- | --- |
