@@ -53,7 +53,7 @@ There are various levels of understanding that may form student expectations. If
 
 It is not compulsory to do the following before this syllabus, but it would help a lot. Otherwise, these can be done at the same time. Note that the Textbook Group runs in cycles and has set start dates.
 
-* Participate in the Active Inference Textbook Group cohort, at least Chapters 1-5 and 6 (see the [Institute education page](https://www.activeinference.org/education))
+* Participate in the Active Inference Textbook Group cohort, at least Chapters 1-5 and 6 (see the [Institute Textbook Group page](https://activeinference.institute/projects/textbook-group/))
 * Work through Smith, Friston, and Whyte (2022) “A step-by-step tutorial on active inference and its application to empirical data.” Journal of Mathematical Psychology ([link to paper](https://linkinghub.elsevier.com/retrieve/pii/S0022249621000973)), to read in conjunction with Chapter 4 of the Active Inference Textbook.
 
 Knowledge of higher level mathematics or category theory is not expected. However, reading the following before or during the course may be helpful:
