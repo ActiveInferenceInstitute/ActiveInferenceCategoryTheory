@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-11'
+  updated: '2026-12-12'
 repo:
   name: ActiveInferenceCategoryTheory
   slug: activeinferencecategorytheory
@@ -43,7 +43,7 @@ artifacts:
 - path: gnn/learner_perception_model.md
   kind: doc
   description: Two-state GNN perception model of the reader, parsed and type-checked
-    against GNN v5.1.0.
+    against GNN v6.0.0.
 - path: CONTRIBUTING.md
   kind: doc
   description: Contribution guide.
