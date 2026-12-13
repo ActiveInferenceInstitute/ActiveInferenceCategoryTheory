@@ -2,8 +2,17 @@ paper:
   title: Mapping Category Theory Concepts onto a Finite Active Inference Teaching
     Model
   subtitle: A worked perception exercise and the limits of the correspondence
+  cover:
+    image: figures/cover.png
+    alt: Four ribbons connect hidden states to readings with widths proportional to joint probabilities.
+  frontmatter:
+  - front_forward.md
+  - front_reverse.md
+  - front_composite.md
+  - front_iteration.md
 authors:
 - name: Active Inference Institute
+  orcid_status: not applicable to a group author
 publication:
   repository_url: https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory
   release_status: unreleased
@@ -23,3 +32,8 @@ render:
     slides: false
     docx: false
     epub: false
+rendering:
+  section_breaks: false
+  include_date: false
+  cover_height_fraction: 0.58
+  front_matter_figure_height_fraction: 0.69
