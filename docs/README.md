@@ -87,3 +87,12 @@ authenticity or scientific correctness.
 ## Follow a stochastic channel in both directions
 
 The [visual exercise](manuscript/README.md#visual-exercise) follows the [learner model](../gnn/learner_perception_model.md) from a prior to a reading and back. The [worked calculation](manuscript/02_worked_update.md) constructs a reverse channel for this prior and derives a geometric rate of convergence. Use [the exact calculator](../scripts/learner_channel.py) to check the fractions. The [validation guide](guides/validation.md) explains the separate checks for the documentation.
+
+## What changes when the prior changes?
+
+Keep the likelihoods of a smooth reading fixed at 0.85 and 0.25. The
+[worked update](manuscript/02_worked_update.md) gives the first state
+posterior probability 34/49. Now give both states equal prior mass. The
+same observation yields 17/22. The forward channel stayed fixed, but its
+Bayesian reverse changed. Use the [validation notes](manuscript/03_validation.md)
+to distinguish this calculation from a check of the model declaration.
