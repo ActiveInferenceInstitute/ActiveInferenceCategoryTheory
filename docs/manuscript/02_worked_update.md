@@ -15,7 +15,9 @@ R_{so}= D_s A_{os}/m_o, \qquad
 R=\begin{pmatrix}34/49 & 2/17 \\ 15/49 & 15/17\end{pmatrix}.
 $$
 
-Each column sums to one. The equality $R_{so}m_o=D_s A_{os}$ also gives $Rm=D$. Both observations have positive mass. If one had zero mass, its reverse column would need an extra convention.
+Each column sums to one. The equality $R_{so}m_o=D_s A_{os}$ also gives $Rm=D$. A change in prior changes this reverse channel. With equal prior masses and the same likelihoods, a smooth reading gives rooted probability $(17/20)/(17/20+1/4)=17/22$, compared with $34/49$ above. The forward channel alone cannot determine these posteriors.
+
+Both observations have positive mass. If one had zero mass, its reverse column would need an extra convention.
 
 ## A round trip preserves a prior, yet forgets the input
 
