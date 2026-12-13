@@ -1,5 +1,9 @@
 # Mapping Category Theory Concepts onto a Finite Active Inference Teaching Model
 
+**Daniel Ari Friedman**
+
+Active Inference Institute
+
 ## Visual exercise
 
 Start with the [joint distribution](figures/cover.png). Trace the masses leaving each state and arriving at each reading. Then work through the graphical abstracts in order.
