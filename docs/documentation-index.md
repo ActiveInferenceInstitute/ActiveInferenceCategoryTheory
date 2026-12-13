@@ -76,3 +76,11 @@ output; see [`repository-layout.md`](reference/repository-layout.md).
 - [Reverse channel](manuscript/front_reverse.md)
 - [Composition](manuscript/front_composite.md)
 - [Convergence](manuscript/front_iteration.md)
+
+## Repository skills
+
+- [`skills/AGENTS.md`](../skills/AGENTS.md)
+- [`skills/README.md`](../skills/README.md)
+- [`skills/aii-choose-learning-path/SKILL.md`](../skills/aii-choose-learning-path/SKILL.md)
+- [`skills/aii-choose-learning-path/references/first-lesson.md`](../skills/aii-choose-learning-path/references/first-lesson.md)
+- [`skills/aii-choose-learning-path/references/perception-to-action.md`](../skills/aii-choose-learning-path/references/perception-to-action.md)
