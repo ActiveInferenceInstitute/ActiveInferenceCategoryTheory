@@ -85,3 +85,7 @@ python3 -B ../courses/software/scripts/check_education_contract.py
 `gnn` is the member's executable content check; the `tests` arm covers the gate
 scripts themselves and asserts nothing about the bundle. Keep bundle wording
 aligned with the linked sources when editing the learning plan.
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
