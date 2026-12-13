@@ -72,3 +72,7 @@ output; see [`repository-layout.md`](reference/repository-layout.md).
 - [Evidence and scope of the exercise](manuscript/03_validation.md)
 - [References](manuscript/99_references.md)
 - [PDF preamble](manuscript/preamble.md)
+- [Forward channel](manuscript/front_forward.md)
+- [Reverse channel](manuscript/front_reverse.md)
+- [Composition](manuscript/front_composite.md)
+- [Convergence](manuscript/front_iteration.md)

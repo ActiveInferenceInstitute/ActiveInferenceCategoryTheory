@@ -83,3 +83,7 @@ authenticity or scientific correctness.
 ## Manuscript
 
 - [Manuscript source and rendering](manuscript/README.md)
+
+## Follow a stochastic channel in both directions
+
+The [visual exercise](manuscript/README.md#visual-exercise) follows the [learner model](../gnn/learner_perception_model.md) from a prior to a reading and back. The [worked calculation](manuscript/02_worked_update.md) constructs a reverse channel for this prior and derives a geometric rate of convergence. Use [the exact calculator](../scripts/learner_channel.py) to check the fractions. The [validation guide](guides/validation.md) explains the separate checks for the documentation.
