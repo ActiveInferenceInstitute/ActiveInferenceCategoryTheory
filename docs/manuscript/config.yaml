@@ -4,7 +4,7 @@ paper:
   subtitle: A worked perception exercise and the limits of the correspondence
   cover:
     image: figures/cover.png
-    alt: Four ribbons connect hidden states to readings with widths proportional to joint probabilities.
+    alt: Four ribbons carry joint probability masses of 34, 6, 15 and 45 percent from states to readings.
   frontmatter:
   - front_forward.md
   - front_reverse.md
