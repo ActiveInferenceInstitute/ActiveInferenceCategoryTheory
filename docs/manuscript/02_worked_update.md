@@ -13,7 +13,7 @@ Let $A$ send a state to a reading and write $m=AD$. Then $m=(49/100,51/100)$. Th
 $$
 R_{so}= D_s A_{os}/m_o, \qquad
 R=\begin{pmatrix}34/49 & 2/17 \\ 15/49 & 15/17\end{pmatrix}.
-$$
+$$ {#eq:bayes-reverse-channel}
 
 Each column sums to one. The equality $R_{so}m_o=D_s A_{os}$ also gives $Rm=D$. A change in prior changes this reverse channel. With equal prior masses and the same likelihoods, a smooth reading gives rooted probability $(17/20)/(17/20+1/4)=17/22$, compared with $34/49$ above. The forward channel alone cannot determine these posteriors.
 
@@ -25,7 +25,7 @@ Draw a reading and then draw another state using its reverse column. The resulti
 
 $$
 K=RA=\frac{1}{833}\begin{pmatrix}506&218\\327&615\end{pmatrix}.
-$$
+$$ {#eq:round-trip-kernel}
 
 The off-diagonal entries exclude an identity map. Nevertheless $KD=D$, and $D_s K_{ts}=D_t K_{st}$ because both sides equal $\sum_o D_s D_t A_{os} A_{ot}/m_o$. The original prior is stationary.
 
@@ -33,6 +33,6 @@ Let $x$ be the probability of a rooted state in a test distribution. Hold $R$ fi
 
 $$
 x'-\frac{2}{5}=(288/833)(x-\frac{2}{5}).
-$$
+$$ {#eq:round-trip-contraction}
 
 After $n$ steps the initial signed deviation is multiplied by $(288/833)^n$. Recomputing the reverse channel at each new prior would instead preserve that prior on every step. This contrast separates two different experiments. The round trip is a mathematical construction, distinct from the study actions encoded in the original transition tensor.
