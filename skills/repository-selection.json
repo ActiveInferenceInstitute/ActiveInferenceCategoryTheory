@@ -1,34 +1,34 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "94d03cb642b781b90f88c192c7e1e0cd1b01942d",
   "host_repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
-  "host_baseline": "de5762bfe087cfc5f81c7cfc19e401ddc2692c1c",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-choose-learning-path"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
-    "revision": "305130700b3fa027e343b84def943dfaf4b0f2ea",
-    "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/blob/305130700b3fa027e343b84def943dfaf4b0f2ea/IntroAdventureSyllabus.md",
     "direct_skills": [
       "aii-choose-learning-path"
     ],
     "prerequisite_skills": [],
+    "repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+    "revision": "305130700b3fa027e343b84def943dfaf4b0f2ea",
     "routes": [
       {
-        "route_id": "repo-639962850",
+        "qualification": "reference",
         "revision": "305130700b3fa027e343b84def943dfaf4b0f2ea",
-        "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/blob/305130700b3fa027e343b84def943dfaf4b0f2ea/IntroAdventureSyllabus.md",
+        "route_id": "repo-639962850",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-choose-learning-path"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/blob/305130700b3fa027e343b84def943dfaf4b0f2ea/IntroAdventureSyllabus.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/blob/305130700b3fa027e343b84def943dfaf4b0f2ea/IntroAdventureSyllabus.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
