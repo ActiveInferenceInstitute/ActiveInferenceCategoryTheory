@@ -6,6 +6,6 @@ The hidden state depends on whether a learner experiences the concept as rooted 
 
 $$
   A = \begin{pmatrix}0.85 & 0.25 \\ 0.15 & 0.75\end{pmatrix}.
-$$
+$$ {#eq:sensor-likelihood}
 
 A two-action transition component models re-reading and moving on and completes the model for optional framework rendering. The worked exercise uses one static observation and neutral preferences.
