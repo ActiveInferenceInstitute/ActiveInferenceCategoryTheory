@@ -1,5 +1,5 @@
 {
-  "host_baseline": "94d03cb642b781b90f88c192c7e1e0cd1b01942d",
+  "host_baseline": "a6ca840240e5affa8069a881a963d36be944424d",
   "host_repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -28,7 +28,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory/blob/305130700b3fa027e343b84def943dfaf4b0f2ea/IntroAdventureSyllabus.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
