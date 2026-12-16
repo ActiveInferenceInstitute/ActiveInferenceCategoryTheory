@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "run.sh",
+    ".github/workflows/docs.yml"
+  ],
+  "rationale": "The calendar label identifies the education repository while preserving the course material and Lean proof interfaces."
+}
