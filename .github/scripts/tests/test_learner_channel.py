@@ -6,7 +6,15 @@ from fractions import Fraction as F
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from learner_channel import MODEL, apply, compose, invert, parameters
+from learner_channel import (
+    MODEL,
+    REPORT_CHANNEL,
+    apply,
+    compose,
+    composite_exercise,
+    invert,
+    parameters,
+)
 
 
 class ChannelTest(unittest.TestCase):
@@ -42,3 +50,18 @@ class ChannelTest(unittest.TestCase):
         self.assertNotEqual(invert((F(1, 2), F(1, 2)), self.a), self.r)
         with self.assertRaisesRegex(ValueError, "impossible"):
             invert(self.d, ((1, 1), (0, 0)))
+
+    def test_reverse_composite_with_pushed_forward_prior(self):
+        direct, staged, wrong = composite_exercise(self.d, self.a, REPORT_CHANNEL)
+        self.assertEqual(direct, ((F(38, 83), F(46, 151)), (F(45, 83), F(105, 151))))
+        self.assertEqual(staged, direct)
+        self.assertEqual(wrong[0], (F(338, 833), F(218, 833)))
+
+    def test_reverse_composite_rejects_unreachable_readings_and_reports(self):
+        collapsed = ((1, 1), (0, 0))
+        with self.assertRaisesRegex(ValueError, "impossible"):
+            composite_exercise(self.d, self.a, collapsed)
+        # Both reports remain reachable, but the reverse of the reading
+        # channel still has an undetermined column.
+        with self.assertRaisesRegex(ValueError, "impossible"):
+            composite_exercise(self.d, collapsed, REPORT_CHANNEL)
