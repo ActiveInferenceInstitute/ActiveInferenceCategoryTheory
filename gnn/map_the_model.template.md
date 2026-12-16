@@ -81,6 +81,41 @@ toward *floating* with probability 0.80. Ask what the category-theoretic account
 would say about those two moves as morphisms, and whether "action" there means
 what it means here.
 
+### Paired exercise: reverse a noisy report
+
+Suppose a second channel `H` turns the actual reading `o` into a report `z`,
+which can also be smooth or noisy. It reports a smooth reading correctly
+three quarters of the time, and a noisy reading correctly half the time.
+Rows index reports and columns index actual readings, smooth first in both:
+`H = ((3/4, 1/2), (1/4, 1/2))`. This is a post-processing exercise, not another
+study action or a change to the GNN model.
+
+1. **Reverse the composite directly.** Form `HA` and use `D` to find the
+   posterior over the hidden state for each possible report.
+2. **Reverse in stages.** Compute the reading distribution
+   `m = AD = (49/100, 51/100)`. Use `m` to reverse `H` from reports to actual
+   readings, then use `D` to reverse `A` from readings to hidden states.
+   With column vectors, the reverse of `H` goes on the right in this matrix
+   product. Both methods should give `(38/83, 45/83)` for a smooth report and
+   `(46/151, 105/151)` for a noisy report, in rooted/floating order.
+3. **Try the wrong prior.** Keep `D` for reversing `A`, but use it in place
+   of `m` when reversing `H`. The two vectors have the same length but describe
+   different things. The rooted probability for a smooth report becomes
+   `338/833`, not `38/83`.
+
+Why do the first two methods agree? When the report has positive probability,
+the staged calculation weights `P(s | o)` by `P(o | z)` and sums over actual
+readings. For each reading of positive mass, the factor `m[o]` in the
+numerator of `P(o | z)` cancels the denominator of `P(s | o)`, leaving the
+same numerator as direct inversion of `HA`. A reading of zero mass has no
+weight in that sum, but its own reverse column is undetermined. A report of
+zero mass likewise has no determined posterior. The
+[exact-arithmetic script](../scripts/learner_channel.py) raises an error rather
+than filling in either kind of unreachable column.
+
+From the repository root, run `python3 scripts/learner_channel.py --composite`
+to compare all three calculations.
+
 ## 4. Write your own
 
 Copy the specification file, rename it, and answer for your own model:
