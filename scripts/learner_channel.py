@@ -1,10 +1,13 @@
-"""Exact channel, Bayesian inverse and posterior sampler for the teaching model."""
+"""Exact Bayesian inversion and channel exercises for the learner model."""
 
 import re
+from argparse import ArgumentParser
 from fractions import Fraction as F
 from pathlib import Path
 
 MODEL = Path(__file__).resolve().parents[1] / "gnn" / "learner_perception_model.md"
+# Rows are reported readings; columns are actual readings (smooth, noisy).
+REPORT_CHANNEL = ((F(3, 4), F(1, 2)), (F(1, 4), F(1, 2)))
 
 
 def parameters(source):
@@ -54,13 +57,36 @@ def invert(prior, channel):
     )
 
 
+def composite_exercise(prior, reading, report):
+    """Reverse the two binary channels directly, in stages, and with a wrong prior."""
+    direct = invert(prior, compose(report, reading))
+    reading_prior = apply(reading, prior)
+    reading_reverse = invert(prior, reading)
+    staged = compose(reading_reverse, invert(reading_prior, report))
+    wrong = compose(reading_reverse, invert(prior, report))
+    return direct, staged, wrong
+
+
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--composite", action="store_true", help="reverse a noisy report")
+    args = parser.parse_args()
+
     d, a = parameters(MODEL.read_text(encoding="utf-8"))
-    reverse = invert(d, a)
-    for name, value in [
-        ("Prior", d),
-        ("Predicted reading", apply(a, d)),
-        ("Bayesian inverse", reverse),
-        ("Round trip", compose(reverse, a)),
-    ]:
-        print(name, value)
+    if args.composite:
+        direct, staged, wrong = composite_exercise(d, a, REPORT_CHANNEL)
+        for name, value in [
+            ("Direct composite reverse", direct),
+            ("Reverse in stages", staged),
+            ("Reverse in stages (wrong prior)", wrong),
+        ]:
+            print(name, value)
+    else:
+        reverse = invert(d, a)
+        for name, value in [
+            ("Prior", d),
+            ("Predicted reading", apply(a, d)),
+            ("Bayesian inverse", reverse),
+            ("Round trip", compose(reverse, a)),
+        ]:
+            print(name, value)
