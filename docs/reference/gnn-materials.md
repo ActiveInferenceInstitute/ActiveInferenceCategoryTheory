@@ -23,7 +23,7 @@ records:
 | --- | --- |
 | `repository` | `ActiveInferenceInstitute/Generalized_Notation_Notation` |
 | `tag` | `v6.0.0` |
-| `revision` | `574a43ed25670d52e1e6c0a8418ab25cb2f47041` |
+| `revision` | `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4` |
 | `recorded` | `2026-12-06` |
 | `spec_files` | `gnn/learner_perception_model.md` |
 
@@ -78,9 +78,9 @@ These materials are dedicated to the public domain under
 [CC0 1.0](../../LICENSE), like the rest of the repository, per
 [CONTRIBUTING.md](../../CONTRIBUTING.md). The model specification is original to
 this repository. The source for pinned GNN v6.0.0 is licensed under
-[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/LICENSE) for its tooling and
-[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/LICENSES/CC-BY-4.0.txt) for its specification and documentation
-(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE)).
+[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/LICENSE) for its tooling and
+[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/LICENSES/CC-BY-4.0.txt) for its specification and documentation
+(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/NOTICE)).
 
 ## Pin admission boundary
 

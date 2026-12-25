@@ -30,14 +30,14 @@ the walk-through keeps that boundary explicit.
 ## Verification
 
 The repository currently pins GNN `v6.0.0` at
-`574a43ed25670d52e1e6c0a8418ab25cb2f47041`.
+`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`.
 Run `./run.sh setup` to provision the parser named by the
 [pin](../.github/gnn-pin.json), then run `./run.sh gnn`. The conformance check
 parses `learner_perception_model.md` and requires a `True` verdict from the
 strict GNN type checker.
 
 To inspect the parser and checker artifacts, use a separate checkout of
-[GNN v6.0.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041).
+[GNN v6.0.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4).
 From that checkout, point `CATEGORY_GNN_MODELS` to this repository's `gnn/`
 directory and write the results to a temporary directory.
 
@@ -64,6 +64,6 @@ These materials are dedicated to the public domain under
 [CC0 1.0](../LICENSE), like the rest of this repository, per
 [CONTRIBUTING.md](../CONTRIBUTING.md). The model specification here is original
 to this repository. The upstream GNN v6.0.0 source is licensed under
-[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/LICENSE) for its tooling and
-[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/LICENSES/CC-BY-4.0.txt) for its specification and documentation
-(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE)).
+[Apache-2.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/LICENSE) for its tooling and
+[CC BY 4.0](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/LICENSES/CC-BY-4.0.txt) for its specification and documentation
+(see its [NOTICE](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/NOTICE)).
