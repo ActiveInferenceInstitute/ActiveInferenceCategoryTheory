@@ -5,7 +5,7 @@ in CI as the step `gnn conformance (pinned)` inside the `gate` job of
 `.github/workflows/docs.yml`. It reads `.github/gnn-pin.json` — schema
 `gnn-importer-pin/v1` — which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded `2026-12-06`).
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, recorded `2026-12-06`).
 
 The check asserts the installed `gnn.__version__` matches the pin's `tag`, then
 parses and type-checks the repository's model declaration,
