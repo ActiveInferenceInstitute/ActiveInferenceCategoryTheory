@@ -418,6 +418,10 @@ def _resolve_tracked_file(
         problem = _traversal_problem(path, kind, root, tracked, tracked_directories)
         if problem is not None:
             return f"{relative}: {problem}"
+        # A symlink target ending in "/." can resolve to a regular file
+        # even though opening the declared fixed input fails with ENOTDIR.
+        if kind in ("pointer", "schema") and not declared_path.is_file():
+            return f"{relative}: missing {kind}"
     except (OSError, RuntimeError, ValueError) as exc:
         return f"{relative!r}: cannot resolve {kind} path: {exc}"
     return resolved

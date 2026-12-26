@@ -123,6 +123,21 @@ class EducationContractTests(unittest.TestCase):
         self.git("add", "--", *targets)
         self.assertEqual(self.gate.check_repository(self.root), [])
 
+    def test_fixed_inputs_reject_symlinks_to_files_with_trailing_dot_component(self):
+        pointer = Path("education-contract.json")
+        schema = Path("specs/education/schema.json")
+        tracked = []
+        for path in (pointer, schema):
+            target = path.with_name(f"{path.stem}-target.json")
+            (self.root / path).rename(self.root / target)
+            (self.root / path).symlink_to(f"{target.name}/.")
+            tracked.extend((str(path), str(target)))
+        self.git("add", "--", *tracked)
+        self.assertEqual(
+            self.gate.check_repository(self.root),
+            [f"{pointer}: missing pointer", f"{schema}: missing schema"],
+        )
+
     def test_stale_pointer_digest_is_rejected(self):
         pointer = json.loads(
             (self.root / "education-contract.json").read_text(encoding="utf-8")
