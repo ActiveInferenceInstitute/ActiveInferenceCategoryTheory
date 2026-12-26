@@ -96,6 +96,16 @@ class EducationContractTests(unittest.TestCase):
     def test_checked_in_bundle_passes(self):
         self.assertEqual(self.gate.check_repository(self.root), [])
 
+    def test_present_untracked_pointer_is_rejected(self):
+        path = "education-contract.json"
+        self.git("rm", "--cached", "--", path)
+        self.assertEqual(self.gate.check_repository(self.root), [f"{path}: untracked pointer"])
+
+    def test_present_untracked_schema_is_rejected(self):
+        path = "specs/education/schema.json"
+        self.git("rm", "--cached", "--", path)
+        self.assertEqual(self.gate.check_repository(self.root), [f"{path}: untracked schema"])
+
     def test_stale_pointer_digest_is_rejected(self):
         pointer = json.loads(
             (self.root / "education-contract.json").read_text(encoding="utf-8")
@@ -207,6 +217,38 @@ class EducationContractTests(unittest.TestCase):
         self.write_pointer(pointer)
         self.assertEqual(self.gate.check_repository(self.root), [])
 
+    def test_bundle_detours_require_tracked_directories(self):
+        pointer = self.pointer()
+        local = Path("local-only")
+        (self.root / local).mkdir()
+        detour = local / ".." / pointer["bundles"][0]
+        alias = "bundle-alias.json"
+        (self.root / alias).symlink_to(detour)
+        self.git("add", "--", alias)
+        pointer["bundles"] = [str(detour), alias]
+        self.write_pointer(pointer)
+        self.assertEqual(
+            self.gate.check_repository(self.root),
+            [f"{path}: bundle depends on an untracked directory" for path in pointer["bundles"]],
+        )
+
+        tracked_child = local / "tracked.txt"
+        (self.root / tracked_child).write_text("Tracked directory entry\n", encoding="utf-8")
+        self.git("add", "--", str(tracked_child))
+        self.assertEqual(self.gate.check_repository(self.root), [])
+
+    def test_tracked_bundle_symlink_with_absolute_target_is_rejected(self):
+        pointer = self.pointer()
+        alias = "bundle-alias.json"
+        (self.root / alias).symlink_to(self.root / pointer["bundles"][0])
+        self.git("add", "--", alias)
+        pointer["bundles"] = [alias]
+        self.write_pointer(pointer)
+        self.assertEqual(
+            self.gate.check_repository(self.root),
+            [f"{alias}: bundle depends on an absolute symlink target"],
+        )
+
     def test_bundle_paths_through_directory_symlink_require_tracked_hop(self):
         pointer = self.pointer()
         target = Path(pointer["bundles"][0])
@@ -265,10 +307,13 @@ class EducationContractTests(unittest.TestCase):
         (foreign / path).parent.mkdir(parents=True)
         shutil.copyfile(source, foreign / path)
         shutil.copyfile(source, self.root / path)
-        self.git("init", "--quiet", "--template=", root=foreign)
-        self.git("add", "--", path, root=foreign)
         pointer["bundles"] = [path]
         self.write_pointer(pointer)
+        contract = ("education-contract.json", "specs/education/schema.json")
+        for relative in contract:
+            shutil.copyfile(self.root / relative, foreign / relative)
+        self.git("init", "--quiet", "--template=", root=foreign)
+        self.git("add", "--", *contract, path, root=foreign)
 
         result = subprocess.run(
             [sys.executable, "-B", "-c",

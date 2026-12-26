@@ -3,10 +3,11 @@
 
 The pointer ``education-contract.json`` must match the canonical pointer schema
 and carry the SHA-256 of this repository's vendored ``specs/education/schema.json``.
-Every bundle it names must be tracked by Git. It is validated against that schema
-and then against the coherence rules JSON Schema cannot express: acyclicity of hard prerequisites,
-agreement between each unit's denormalised ``prerequisites`` and its inbound
-hard edges, unique identifiers, and resolved glossary references.
+Git must track the pointer, the schema, and every bundle the pointer names.
+Each bundle is validated against that schema and then against the coherence
+rules JSON Schema cannot express: acyclicity of hard prerequisites, agreement
+between each unit's denormalised ``prerequisites`` and its inbound hard edges,
+unique identifiers, and resolved glossary references.
 
 The canonical schema and rule contract are published by the ``courses``
 repository; this local gate uses the vendored schema and standard library only,
@@ -22,7 +23,7 @@ import os
 import re
 import subprocess
 import sys
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -360,18 +361,37 @@ def run_rules(document: dict[str, Any]) -> list[Issue]:
     return issues
 
 
-def _contains_untracked_symlink(path: Path, root: Path, tracked: set[Path]) -> bool:
-    for component in (path, *path.parents):
-        if component == root:
-            break
+def _bundle_traversal_problem(
+    path: Path, root: Path, tracked: set[Path], tracked_directories: set[Path]
+) -> str | None:
+    # Follow relative symlink targets before processing the remaining components.
+    pending = deque(path.parts)
+    directory = root
+    while pending:
+        part = pending.popleft()
+        if part == "..":
+            if directory == root:
+                return "bundle path escapes the repository"
+            directory = directory.parent
+            continue
+
+        component = directory / part
         if component.is_symlink():
-            # Use the actual containing directory when following a relative hop.
-            parent = component.parent.resolve(strict=True)
-            if parent / component.name not in tracked or _contains_untracked_symlink(
-                parent / component.readlink(), root, tracked
-            ):
-                return True
-    return False
+            if component not in tracked:
+                return "bundle depends on an untracked symlink"
+            target = component.readlink()
+            if target.is_absolute():
+                return "bundle depends on an absolute symlink target"
+            pending.extendleft(reversed(target.parts))
+            continue
+
+        if pending:
+            if not component.is_dir():
+                return "missing bundle"
+            if component not in tracked_directories:
+                return "bundle depends on an untracked directory"
+        directory = component
+    return None
 
 
 def check_repository(root: Path) -> list[str]:
@@ -382,6 +402,36 @@ def check_repository(root: Path) -> list[str]:
         return [f"{POINTER}: missing pointer"]
     if not schema_path.is_file():
         return [f"{SCHEMA}: missing schema"]
+
+    root = root.resolve()
+    # Bind Git to this checkout, including linked worktrees with a .git file.
+    environment = os.environ.copy()
+    for variable in (
+        "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    ):
+        environment.pop(variable, None)
+    try:
+        inventory = subprocess.run(
+            ["git", "-C", str(root), "--git-dir=.git", "--work-tree=.",
+             "ls-files", "--stage", "-z"],
+            check=True,
+            capture_output=True,
+            env=environment,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        return [f"{POINTER}: cannot read Git index: {exc}"]
+    tracked = {
+        root / entry.split("\t", 1)[1]
+        for entry in os.fsdecode(inventory.stdout).split("\0")
+        if entry and not entry.startswith("160000 ")
+    }
+    for path, kind in ((POINTER, "pointer"), (SCHEMA, "schema")):
+        if root / path not in tracked:
+            errors.append(f"{path}: untracked {kind}")
+    if errors:
+        return errors
+
     try:
         schema = load_schema(schema_path)
     except (OSError, ValueError) as exc:
@@ -403,29 +453,13 @@ def check_repository(root: Path) -> list[str]:
             f"but {SCHEMA} is {digest!r}"
         )
 
-    root = root.resolve()
-    # Bind Git to this checkout, including linked worktrees with a .git file.
-    environment = os.environ.copy()
-    for variable in (
-        "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
-        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-    ):
-        environment.pop(variable, None)
-    try:
-        inventory = subprocess.run(
-            ["git", "-C", str(root), "--git-dir=.git", "--work-tree=.",
-             "ls-files", "--stage", "-z"],
-            check=True,
-            capture_output=True,
-            env=environment,
-        )
-    except (OSError, subprocess.CalledProcessError) as exc:
-        return [*errors, f"{POINTER}: cannot read Git index: {exc}"]
-    tracked = {
-        root / entry.split("\t", 1)[1]
-        for entry in os.fsdecode(inventory.stdout).split("\0")
-        if entry and not entry.startswith("160000 ")
-    }
+    # Git tracks files, so a directory is reproducible when it has an indexed descendant.
+    tracked_directories = {root}
+    for entry in tracked:
+        parent = entry.parent
+        while parent not in tracked_directories:
+            tracked_directories.add(parent)
+            parent = parent.parent
 
     bundles = pointer.get("bundles", [])
     for relative in bundles:
@@ -454,8 +488,9 @@ def check_repository(root: Path) -> list[str]:
             if bundle_path not in tracked:
                 errors.append(f"{relative}: untracked bundle")
                 continue
-            if _contains_untracked_symlink(declared_path, root, tracked):
-                errors.append(f"{relative}: bundle depends on an untracked symlink")
+            problem = _bundle_traversal_problem(path, root, tracked, tracked_directories)
+            if problem is not None:
+                errors.append(f"{relative}: {problem}")
                 continue
         except (OSError, RuntimeError, ValueError) as exc:
             errors.append(f"{relative!r}: cannot resolve bundle path: {exc}")
