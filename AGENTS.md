@@ -33,6 +33,7 @@ exact PR head, is the evidence for a change.
 | `metadata` | `./run.sh metadata` | `.` | No |
 | `index` | `./run.sh index` | `.` | No |
 | `tests` | `./run.sh tests` | `.` | No |
+| `contract` | `./run.sh contract` | `.` | No |
 | `gnn` | `./run.sh gnn` | `.` | No; parser must already be provisioned |
 | `measure` | `./run.sh measure` | `.` | Yes |
 
@@ -41,7 +42,10 @@ The `docs` arm checks relative Markdown links and images, tracked YAML, the
 in [`docs/documentation-index.md`](docs/documentation-index.md). Its only
 dependency is PyYAML (`python3 -m pip install pyyaml==6.0.4`); it needs no
 network and no Lean toolchain. The `tests` arm runs the gate scripts' unit tests
-with the GNN parser isolated, so it needs only the standard library. The `gnn`
+with the GNN parser isolated, so it needs only the standard library. The
+`contract` arm validates `education-contract.json` and the bundles it declares
+against `specs/education/schema.json` and the contract's coherence rules, also
+with only the standard library. The `gnn`
 arm validates `gnn/learner_perception_model.md` against the parser pinned in
 [`.github/gnn-pin.json`](.github/gnn-pin.json). The separate `setup` arm provisions
 requirements and that parser after shared pin admission; `gnn` itself installs

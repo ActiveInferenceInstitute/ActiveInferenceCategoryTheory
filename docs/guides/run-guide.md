@@ -18,16 +18,17 @@ stubs the pinned parser, so it needs no wheel and no network.
 | `links` | `./run.sh links` | Every relative Markdown link and image target resolves inside the repository. | No |
 | `metadata` | `./run.sh metadata` | Every tracked YAML file and `CITATION.cff` parses; the required CFF keys exist. | No |
 | `index` | `./run.sh index` | Every tracked Markdown document appears in [`documentation-index.md`](../documentation-index.md). | No |
-| `tests` | `./run.sh tests` | Hermetic pin-admission, tracked-link, measurement, and literal GNN-result contracts; no real parser qualification. | No |
+| `tests` | `./run.sh tests` | Hermetic pin-admission, tracked-link, measurement, education-contract, and literal GNN-result contracts; no real parser qualification. | No |
+| `contract` | `./run.sh contract` | Validates `education-contract.json` and every declared bundle against `specs/education/schema.json` and the contract's coherence rules. | No |
 | `gnn` | `./run.sh gnn` | `gnn/learner_perception_model.md` parses and type-checks against the already provisioned pinned parser. | No |
 | `setup` | `./run.sh setup` | Validates the pin record, then installs [`../../.github/requirements-gate.txt`](../../.github/requirements-gate.txt) and the parser pinned in [`../../.github/gnn-pin.json`](../../.github/gnn-pin.json). | Yes |
-| `all` | `./run.sh all` | `docs`, `tests`, then `gnn`. | As above |
+| `all` | `./run.sh all` | `docs`, `tests`, `contract`, then `gnn`. | As above |
 | `measure` | `./run.sh measure` | Refreshes the current receipt in [`arm-runtimes.md`](../arm-runtimes.md); `--check` validates the receipts and re-renders without running anything. | Refresh only |
 
-The offline `docs` arm needs one wheel, `pyyaml==6.0.4`; the `tests` arm needs
-nothing beyond the standard library. The conformance arm exits with code 2 and a
-pointer to `./run.sh setup` when the pinned parser is missing, so a missing
-environment is never mistaken for a failed model.
+The offline `docs` arm needs one wheel, `pyyaml==6.0.4`; the `tests` and
+`contract` arms need nothing beyond the standard library. The conformance arm
+exits with code 2 and a pointer to `./run.sh setup` when the pinned parser is
+missing, so a missing environment is never mistaken for a failed model.
 
 From the repository root, `./run.sh` runs `python3` from `PATH`. Set
 `PYTHON=/path/to/python` to override it.
@@ -42,10 +43,11 @@ as it runs once hosted Actions is back.
 
 `.github/workflows/docs.yml` defines one job, `gate` (display name `docs gate`),
 with one checkout, one `setup-python-uv` interpreter, one virtual environment,
-and one install for all three checks. Its steps are `./run.sh setup`, then
+and one install for all checks. Its steps are `./run.sh setup`, then
 `./run.sh docs` under the step name `links and metadata`, then `./run.sh tests`
-under the step name `gate unit tests (hermetic)`, then `./run.sh gnn` under the
-step name `gnn conformance (pinned)`.
+under the step name `gate unit tests (hermetic)`, then `./run.sh contract`
+under the step name `education contract`, then `./run.sh gnn` under the step
+name `gnn conformance (pinned)`.
 
 The conformance step keeps its historical step name, so log searches for
 `gnn conformance (pinned)` still find it; the job that contains it is `gate`.

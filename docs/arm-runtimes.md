@@ -27,6 +27,12 @@ tables and prose below are rendered from them.
       "status": "ok"
     },
     {
+      "arm": "contract",
+      "command": "./run.sh contract",
+      "seconds": null,
+      "status": "not measured; run `./run.sh measure`"
+    },
+    {
       "arm": "gnn",
       "command": "./run.sh gnn",
       "seconds": 0.13,
@@ -36,7 +42,7 @@ tables and prose below are rendered from them.
       "arm": "all",
       "command": "./run.sh all",
       "seconds": 0.25,
-      "status": "ok"
+      "status": "stale; recorded before `contract` joined `./run.sh all`; run `./run.sh measure`"
     }
   ],
   "host": "darwin arm64",
@@ -49,13 +55,15 @@ tables and prose below are rendered from them.
 | --- | --- | --- | --- |
 | `docs` | `./run.sh docs` | 0.08 | ok |
 | `tests` | `./run.sh tests` | 0.05 | ok |
+| `contract` | `./run.sh contract` | — | not measured; run `./run.sh measure` |
 | `gnn` | `./run.sh gnn` | 0.13 | ok |
-| `all` | `./run.sh all` | 0.25 | ok |
+| `all` | `./run.sh all` | 0.25 | stale; recorded before `contract` joined `./run.sh all`; run `./run.sh measure` |
 
-Measured 2026-11-12T19:39:06Z on darwin arm64, Python 3.14.10: one run of each arm, no warm-up.
+Measured 2026-11-12T19:39:06Z on darwin arm64, Python 3.14.10: one run of each arm with a reported time, no warm-up. The receipt is stale for `contract`, `all`; run `./run.sh measure` to refresh it.
 
-The arms above sum to 0.26 s, and `./run.sh all` runs `docs`, `tests` and
-`gnn` back to back. `setup` is provisioning, not a check, so it is not timed here.
+The timed individual arms sum to 0.26 s, and `./run.sh all` runs `docs`, `tests`,
+`contract` and `gnn` back to back. `setup` is provisioning, not a check, so it is
+not timed here.
 
 `setup` installs
 [`../.github/requirements-gate.txt`](../.github/requirements-gate.txt) and the

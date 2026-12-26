@@ -56,6 +56,10 @@ class MeasurementTests(unittest.TestCase):
                 f"from _category_arm_fixture import run\nraise SystemExit(run({name!r}))\n",
                 encoding="utf-8",
             )
+        (self.scripts / "check_education.py").write_text(
+            "from _category_arm_fixture import run\nraise SystemExit(run('contract'))\n",
+            encoding="utf-8",
+        )
         (self.scripts / "tests" / "test_owned_arm.py").write_text(
             "import unittest\nfrom _category_arm_fixture import run\n"
             "class OwnedArm(unittest.TestCase):\n"
@@ -125,12 +129,18 @@ class MeasurementTests(unittest.TestCase):
         }):
             self.assertEqual(self.main(), 0)
         receipt = self.published_receipt()
-        self.assertEqual([row["arm"] for row in receipt["arms"]], ["docs", "tests", "gnn", "all"])
+        self.assertEqual(
+            [row["arm"] for row in receipt["arms"]],
+            ["docs", "tests", "contract", "gnn", "all"],
+        )
         for row in receipt["arms"]:
             self.assertEqual(row["status"], "ok")
             self.assertIsNotNone(row["seconds"])
         events = self.events()
-        self.assertEqual([event["arm"] for event in events], ["docs", "tests", "gnn"] * 2)
+        self.assertEqual(
+            [event["arm"] for event in events],
+            ["docs", "tests", "contract", "gnn"] * 2,
+        )
         for event in events:
             self.assertEqual(event["executable"], sys.executable)
             self.assertEqual(event["prefix"], sys.prefix)
@@ -138,7 +148,7 @@ class MeasurementTests(unittest.TestCase):
         self.assertFalse(marker.exists())
 
     def test_individual_unavailability_skips_aggregate_for_every_arm(self):
-        for unavailable in ("docs", "tests", "gnn"):
+        for unavailable in ("docs", "tests", "contract", "gnn"):
             with self.subTest(arm=unavailable):
                 self.log.unlink(missing_ok=True)
                 self.configure(**{unavailable: [2]})
@@ -153,7 +163,10 @@ class MeasurementTests(unittest.TestCase):
                 for name in (unavailable, "all"):
                     self.assertIsNone(rows[name]["seconds"])
                     self.assertNotEqual(rows[name]["status"], "ok")
-                self.assertEqual([event["arm"] for event in self.events()], ["docs", "tests", "gnn"])
+                self.assertEqual(
+                    [event["arm"] for event in self.events()],
+                    ["docs", "tests", "contract", "gnn"],
+                )
                 self.assertEqual(self.gate.DOC.read_bytes(), self.original_document)
 
     def test_aggregate_unavailability_is_published_as_unavailable_not_ok(self):
@@ -170,8 +183,10 @@ class MeasurementTests(unittest.TestCase):
                 self.assertEqual(aggregate["arm"], "all")
                 self.assertIsNone(aggregate["seconds"])
                 self.assertNotEqual(aggregate["status"], "ok")
-                expected = ["docs", "tests", "gnn"] + (
-                    ["docs"] if unavailable == "docs" else ["docs", "tests", "gnn"]
+                expected = ["docs", "tests", "contract", "gnn"] + (
+                    ["docs"]
+                    if unavailable == "docs"
+                    else ["docs", "tests", "contract", "gnn"]
                 )
                 self.assertEqual([event["arm"] for event in self.events()], expected)
 
@@ -181,7 +196,10 @@ class MeasurementTests(unittest.TestCase):
             self.main()
         self.assertNotIn(caught.exception.code, (None, 0))
         self.assertEqual(self.gate.DOC.read_bytes(), self.original_document)
-        self.assertEqual([event["arm"] for event in self.events()], ["docs", "tests", "gnn"] * 2)
+        self.assertEqual(
+            [event["arm"] for event in self.events()],
+            ["docs", "tests", "contract", "gnn"] * 2,
+        )
 
     def test_individual_failure_aborts_without_running_later_arms_or_publishing(self):
         self.configure(docs=[7])

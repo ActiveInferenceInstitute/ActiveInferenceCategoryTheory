@@ -20,8 +20,8 @@ concurrency:
 #
 # One job, one environment. Every check is an arm of ./run.sh, so the workflow
 # holds no copy of a command: checkout, interpreter, and installs happen once
-# for the offline documentation gate, the hermetic gate unit tests, and the
-# pinned GNN conformance check.
+# for the offline documentation gate, the hermetic gate unit tests, the
+# education contract check, and the pinned GNN conformance check.
 jobs:
   gate:
     name: docs gate
@@ -47,5 +47,7 @@ jobs:
         run: ./run.sh docs
       - name: gate unit tests (hermetic)
         run: ./run.sh tests
+      - name: education contract
+        run: ./run.sh contract
       - name: gnn conformance (pinned)
         run: ./run.sh gnn

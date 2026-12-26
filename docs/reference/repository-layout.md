@@ -46,8 +46,10 @@ place. Generated documents have named producers:
 
 The hand-authored `gnn/learner_perception_model.md` is validated against the
 deliberate installed parser by `./run.sh gnn`; it is not rendered from code.
-The separate `setup` arm provisions that parser. Hermetic gate regressions do
-not qualify model semantics, parser origin, or education-bundle validity.
+The separate `setup` arm provisions that parser. The offline `contract` arm
+validates `education-contract.json` and the bundle against
+`specs/education/schema.json` and the contract's coherence rules. Hermetic gate
+regressions do not qualify model semantics or parser origin.
 
 ## Conventions
 
