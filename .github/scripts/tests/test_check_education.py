@@ -106,6 +106,23 @@ class EducationContractTests(unittest.TestCase):
         self.git("rm", "--cached", "--", path)
         self.assertEqual(self.gate.check_repository(self.root), [f"{path}: untracked schema"])
 
+    def test_fixed_inputs_require_tracked_relative_symlink_targets(self):
+        pointer = Path("education-contract.json")
+        schema = Path("specs/education/schema.json")
+        targets = []
+        for path in (pointer, schema):
+            target = path.with_name(f"{path.stem}-target.json")
+            (self.root / path).rename(self.root / target)
+            (self.root / path).symlink_to(target.name)
+            targets.append(str(target))
+        self.git("add", "--", str(pointer), str(schema))
+        self.assertEqual(
+            self.gate.check_repository(self.root),
+            [f"{pointer}: untracked pointer", f"{schema}: untracked schema"],
+        )
+        self.git("add", "--", *targets)
+        self.assertEqual(self.gate.check_repository(self.root), [])
+
     def test_stale_pointer_digest_is_rejected(self):
         pointer = json.loads(
             (self.root / "education-contract.json").read_text(encoding="utf-8")
@@ -340,6 +357,22 @@ class EducationContractTests(unittest.TestCase):
         pointer["bundles"] = [gitlink]
         self.write_pointer(pointer)
         self.assertEqual(self.gate.check_repository(self.root), [f"{gitlink}: untracked bundle"])
+
+    def test_gitlink_parent_allows_detour_but_not_submodule_bundle(self):
+        pointer = self.pointer()
+        target = pointer["bundles"][0]
+        gitlink = Path("vendor") / "module"
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},{gitlink}")
+        (self.root / gitlink).mkdir(parents=True)
+        nested_bundle = gitlink / "bundle.json"
+        shutil.copyfile(self.root / target, self.root / nested_bundle)
+        detour = gitlink.parent / ".." / target
+        pointer["bundles"] = [str(detour), str(nested_bundle)]
+        self.write_pointer(pointer)
+        self.assertEqual(
+            self.gate.check_repository(self.root),
+            [f"{nested_bundle}: untracked bundle"],
+        )
 
     def test_absolute_bundle_path_is_rejected_even_if_tracked(self):
         pointer = self.pointer()

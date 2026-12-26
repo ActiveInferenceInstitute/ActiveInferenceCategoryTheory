@@ -361,8 +361,8 @@ def run_rules(document: dict[str, Any]) -> list[Issue]:
     return issues
 
 
-def _bundle_traversal_problem(
-    path: Path, root: Path, tracked: set[Path], tracked_directories: set[Path]
+def _traversal_problem(
+    path: Path, kind: str, root: Path, tracked: set[Path], tracked_directories: set[Path]
 ) -> str | None:
     # Follow relative symlink targets before processing the remaining components.
     pending = deque(path.parts)
@@ -371,38 +371,60 @@ def _bundle_traversal_problem(
         part = pending.popleft()
         if part == "..":
             if directory == root:
-                return "bundle path escapes the repository"
+                return f"{kind} path escapes the repository"
             directory = directory.parent
             continue
 
         component = directory / part
         if component.is_symlink():
             if component not in tracked:
-                return "bundle depends on an untracked symlink"
+                return f"{kind} depends on an untracked symlink"
             target = component.readlink()
             if target.is_absolute():
-                return "bundle depends on an absolute symlink target"
+                return f"{kind} depends on an absolute symlink target"
             pending.extendleft(reversed(target.parts))
             continue
 
         if pending:
             if not component.is_dir():
-                return "missing bundle"
+                return f"missing {kind}"
             if component not in tracked_directories:
-                return "bundle depends on an untracked directory"
+                return f"{kind} depends on an untracked directory"
         directory = component
     return None
 
 
+def _resolve_tracked_file(
+    relative: str, kind: str, root: Path, tracked: set[Path], tracked_directories: set[Path]
+) -> Path | str:
+    path = Path(relative)
+    if path.is_absolute():
+        return f"{relative}: {kind} path must be relative to the repository"
+    declared_path = root / path
+    try:
+        try:
+            resolved = declared_path.resolve(strict=True)
+        except (FileNotFoundError, NotADirectoryError):
+            # Keep an escape distinct from an ordinary missing file.
+            if not declared_path.resolve().is_relative_to(root):
+                return f"{relative}: {kind} path escapes the repository"
+            return f"{relative}: missing {kind}"
+        if not resolved.is_relative_to(root):
+            return f"{relative}: {kind} path escapes the repository"
+        if not resolved.is_file():
+            return f"{relative}: missing {kind}"
+        if resolved not in tracked:
+            return f"{relative}: untracked {kind}"
+        problem = _traversal_problem(path, kind, root, tracked, tracked_directories)
+        if problem is not None:
+            return f"{relative}: {problem}"
+    except (OSError, RuntimeError, ValueError) as exc:
+        return f"{relative!r}: cannot resolve {kind} path: {exc}"
+    return resolved
+
+
 def check_repository(root: Path) -> list[str]:
     errors: list[str] = []
-    pointer_path = root / POINTER
-    schema_path = root / SCHEMA
-    if not pointer_path.is_file():
-        return [f"{POINTER}: missing pointer"]
-    if not schema_path.is_file():
-        return [f"{SCHEMA}: missing schema"]
-
     root = root.resolve()
     # Bind Git to this checkout, including linked worktrees with a .git file.
     environment = os.environ.copy()
@@ -421,16 +443,28 @@ def check_repository(root: Path) -> list[str]:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         return [f"{POINTER}: cannot read Git index: {exc}"]
-    tracked = {
-        root / entry.split("\t", 1)[1]
-        for entry in os.fsdecode(inventory.stdout).split("\0")
-        if entry and not entry.startswith("160000 ")
-    }
-    for path, kind in ((POINTER, "pointer"), (SCHEMA, "schema")):
-        if root / path not in tracked:
-            errors.append(f"{path}: untracked {kind}")
-    if errors:
-        return errors
+    tracked: set[Path] = set()
+    tracked_directories = {root}
+    for entry in os.fsdecode(inventory.stdout).split("\0"):
+        if not entry:
+            continue
+        path = root / entry.split("\t", 1)[1]
+        if not entry.startswith("160000 "):
+            tracked.add(path)
+        # Gitlinks make their parent directories reproducible, not their contents.
+        parent = path.parent
+        while parent not in tracked_directories:
+            tracked_directories.add(parent)
+            parent = parent.parent
+
+    pointer_path = _resolve_tracked_file(
+        str(POINTER), "pointer", root, tracked, tracked_directories
+    )
+    schema_path = _resolve_tracked_file(
+        str(SCHEMA), "schema", root, tracked, tracked_directories
+    )
+    if isinstance(pointer_path, str) or isinstance(schema_path, str):
+        return [path for path in (pointer_path, schema_path) if isinstance(path, str)]
 
     try:
         schema = load_schema(schema_path)
@@ -453,47 +487,11 @@ def check_repository(root: Path) -> list[str]:
             f"but {SCHEMA} is {digest!r}"
         )
 
-    # Git tracks files, so a directory is reproducible when it has an indexed descendant.
-    tracked_directories = {root}
-    for entry in tracked:
-        parent = entry.parent
-        while parent not in tracked_directories:
-            tracked_directories.add(parent)
-            parent = parent.parent
-
     bundles = pointer.get("bundles", [])
     for relative in bundles:
-        path = Path(relative)
-        if path.is_absolute():
-            errors.append(f"{relative}: bundle path must be relative to the repository")
-            continue
-        declared_path = root / path
-        try:
-            try:
-                bundle_path = declared_path.resolve(strict=True)
-            except (FileNotFoundError, NotADirectoryError):
-                # Keep an escape distinct from an ordinary missing bundle.
-                problem = (
-                    "missing bundle" if declared_path.resolve().is_relative_to(root)
-                    else "bundle path escapes the repository"
-                )
-                errors.append(f"{relative}: {problem}")
-                continue
-            if not bundle_path.is_relative_to(root):
-                errors.append(f"{relative}: bundle path escapes the repository")
-                continue
-            if not bundle_path.is_file():
-                errors.append(f"{relative}: missing bundle")
-                continue
-            if bundle_path not in tracked:
-                errors.append(f"{relative}: untracked bundle")
-                continue
-            problem = _bundle_traversal_problem(path, root, tracked, tracked_directories)
-            if problem is not None:
-                errors.append(f"{relative}: {problem}")
-                continue
-        except (OSError, RuntimeError, ValueError) as exc:
-            errors.append(f"{relative!r}: cannot resolve bundle path: {exc}")
+        bundle_path = _resolve_tracked_file(relative, "bundle", root, tracked, tracked_directories)
+        if isinstance(bundle_path, str):
+            errors.append(bundle_path)
             continue
         try:
             document = load_json(bundle_path)
