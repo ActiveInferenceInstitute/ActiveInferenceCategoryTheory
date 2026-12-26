@@ -51,9 +51,11 @@ See [`gnn-materials.md`](reference/gnn-materials.md) for how these are verified.
 - [`specs/education/schema.json`](../specs/education/schema.json) — selected education schema.
 - [`specs/education/category-theory.json`](../specs/education/category-theory.json) — seven authored learning units.
 
-These JSON inputs are outside the Markdown-only documentation index. A portable
-pinned education checker remains a producer dependency; metadata presence does
-not establish that a local education gate has run.
+These JSON inputs are outside the Markdown-only documentation index. The
+`./run.sh contract` arm validates the pointer against
+[`specs/education/schema.json`](../specs/education/schema.json) and checks every
+declared bundle against that schema and the contract's coherence rules; metadata
+presence alone does not establish that check has run.
 
 ## Contributing and citation
 
@@ -73,12 +75,12 @@ not establish that a local education gate has run.
 
 The executable checks are arms of [`run.sh`](../run.sh), described in
 [`run-guide.md`](guides/run-guide.md). Offline `docs` requires the declared PyYAML
-dependency; hermetic `tests` uses the standard library. The separate `setup` arm
-provisions requirements and the pinned GNN parser and may require network access.
-`gnn` validates against an already provisioned parser and installs nothing.
-CI provisions its environment before running the selected checks. A matching
-parser version and hermetic gate tests do not establish installed-source
-authenticity or scientific correctness.
+dependency; hermetic `tests` and the offline `contract` arm use the standard
+library. The separate `setup` arm provisions requirements and the pinned GNN
+parser and may require network access. `gnn` validates against an already
+provisioned parser and installs nothing. CI provisions its environment before
+running the selected checks. A matching parser version and hermetic gate tests
+do not establish installed-source authenticity or scientific correctness.
 
 ## Manuscript
 

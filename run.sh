@@ -21,18 +21,19 @@ Offline arms (default Python; no network, no install; `docs` needs PyYAML):
   metadata   only the YAML parse and CITATION.cff key check
   index      only the documentation-index coverage check
   tests      hermetic unit tests for the gate scripts; needs no wheel
+  contract   validate education-contract.json and its bundles against schema.json
 
 Network arms (need the pinned parser; run ./run.sh setup first):
   gnn        parse and type-check gnn/learner_perception_model.md against the pin
   setup      install .github/requirements-gate.txt and the pinned GNN parser
 
 Convenience:
-  all        docs, tests, then gnn
+  all        docs, tests, contract, then gnn
   measure    refresh docs/arm-runtimes.md; add --check to verify it instead
   help       this text
 
 CI runs `./run.sh setup`, then `./run.sh docs`, then `./run.sh tests`, then
-`./run.sh gnn`.
+`./run.sh contract`, then `./run.sh gnn`.
 USAGE
 }
 
@@ -42,11 +43,13 @@ case "${1:-help}" in
   metadata) exec "$PYTHON" .github/scripts/check_docs.py --only metadata ;;
   index)    exec "$PYTHON" .github/scripts/check_docs.py --only index ;;
   tests)    exec "$PYTHON" -m unittest discover -s .github/scripts/tests -v ;;
+  contract) exec "$PYTHON" .github/scripts/check_education.py ;;
   gnn)      exec "$PYTHON" .github/scripts/check_gnn.py ;;
   setup)    exec "$PYTHON" .github/scripts/setup_gate.py ;;
   all)
     "$PYTHON" .github/scripts/check_docs.py
     "$PYTHON" -m unittest discover -s .github/scripts/tests -v
+    "$PYTHON" .github/scripts/check_education.py
     exec "$PYTHON" .github/scripts/check_gnn.py
     ;;
   measure)

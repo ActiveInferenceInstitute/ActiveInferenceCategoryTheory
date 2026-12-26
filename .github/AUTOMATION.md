@@ -6,8 +6,10 @@ There is no application code here; the checks are thin Python scripts, and
 
 | Path | Purpose |
 | --- | --- |
-| [`workflows/docs.yml`](workflows/docs.yml) | The `docs` workflow: one job, `gate` (displayed as `docs gate`), running the offline `links and metadata` step, the hermetic `gate unit tests (hermetic)` step, and the network-dependent `gnn conformance (pinned)` step. |
+| [`workflows/docs.yml`](workflows/docs.yml) | The `docs` workflow: one job, `gate` (displayed as `docs gate`), running the offline `links and metadata` step, the hermetic `gate unit tests (hermetic)` step, the `education contract` step, and the network-dependent `gnn conformance (pinned)` step. |
 | [`scripts/check_docs.py`](scripts/check_docs.py) | Validates relative Markdown links, tracked YAML, `CITATION.cff` keys, and documentation-index coverage. |
+| [`scripts/check_education.py`](scripts/check_education.py) | Validates `education-contract.json` and its declared bundles against `specs/education/schema.json` and the coherence rules. Run by `./run.sh contract`. |
+| [`scripts/tests/test_check_education.py`](scripts/tests/test_check_education.py) | Hermetic unit tests for the education contract gate. Run by `./run.sh tests`. |
 | [`scripts/tests/test_check_gnn.py`](scripts/tests/test_check_gnn.py) | Hermetic unit tests for the conformance gate: `True` passes, `2` and `False` fail, with the parser stubbed. Run by `./run.sh tests`. |
 | [`scripts/check_gnn.py`](scripts/check_gnn.py) | Parses and type-checks `gnn/learner_perception_model.md` against the pinned parser; validates the pin record before importing it. |
 | [`scripts/setup_gate.py`](scripts/setup_gate.py) | Validates the pin record, then installs `requirements-gate.txt` and the parser pinned in `gnn-pin.json`. |
@@ -20,10 +22,11 @@ There is no application code here; the checks are thin Python scripts, and
 ## Running the gates locally
 
 ```bash
-./run.sh docs    # links, YAML/CFF metadata, index coverage — offline
-./run.sh tests   # gate unit tests, parser stubbed — offline
-./run.sh setup   # one environment for the docs and gnn arms; needs network
-./run.sh gnn     # parse + type-check against the pinned parser
+./run.sh docs      # links, YAML/CFF metadata, index coverage — offline
+./run.sh tests     # gate unit tests, parser stubbed — offline
+./run.sh contract  # education pointer + bundle validation — offline
+./run.sh setup     # one environment for the docs and gnn arms; needs network
+./run.sh gnn       # parse + type-check against the pinned parser
 ```
 
 [`../docs/guides/run-guide.md`](../docs/guides/run-guide.md) lists every arm,

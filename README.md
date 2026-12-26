@@ -26,7 +26,8 @@ Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
 command used by the workflow. [`.github/workflows/docs.yml`](.github/workflows/docs.yml)
 defines the `docs gate` job for pull requests and pushes to `main`. Its steps
 include `./run.sh docs` (`links and metadata`), `./run.sh tests`
-(`gate unit tests (hermetic)`), and `./run.sh gnn` (`gnn conformance (pinned)`).
+(`gate unit tests (hermetic)`), `./run.sh contract` (`education contract`), and
+`./run.sh gnn` (`gnn conformance (pinned)`).
 
 `./run.sh docs` fails, with exit code 1, when a relative Markdown link or image
 does not resolve, when a tracked YAML file does not parse, when `CITATION.cff`
@@ -71,19 +72,22 @@ The workload outline's “Applying in the variability-retained world” has no
 teaching section or objective to transcribe. No topic, stratum, or audience
 classification is inferred.
 
-With the lead checkout alongside this repository, validate using its checker
-without installing into or writing to the lead:
+Validate the pointer and every bundle it declares locally against the vendored
+schema and the contract's coherence rules:
 
 ```bash
-python3 -B ../courses/software/scripts/check_education_contract.py \
-  specs/education/category-theory.json
-python3 -B ../courses/software/scripts/check_education_contract.py
+./run.sh contract
 ./run.sh docs
 ./run.sh gnn
 ```
 
-`gnn` is the member's executable content check; the `tests` arm covers the gate
-scripts themselves and asserts nothing about the bundle. Keep bundle wording
+The `contract` arm is offline and uses only the standard library: it validates
+`education-contract.json` against the canonical pointer schema, checks that its
+`schema_sha256` matches `specs/education/schema.json`, and validates each named
+bundle against the schema and the semantic rules (acyclic hard prerequisites,
+prerequisite/edge agreement, unique identifiers, and resolved glossary terms).
+The `tests` arm covers the gate scripts themselves, including the contract
+checker; `gnn` remains the member's executable model check. Keep bundle wording
 aligned with the linked sources when editing the learning plan.
 
 ## Active Inference Skills

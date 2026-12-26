@@ -80,13 +80,13 @@ scoped by severity:
       syllabus sections and the GNN *Map the model* activity), with the
       adoption rationale and the deliberate empty `prerequisite_edges` and
       `glossary` recorded in `README.md` — commit `3efaf8f`, PR #12.
-- [ ] `specs/education/category-theory.json` has no validator in this
-      repository: `./run.sh` has no `education` arm and CI never reads the
-      bundle, so `README.md` instead asks the reader to run
-      `../courses/software/scripts/check_education_contract.py` from a sibling
-      checkout that is not vendored here. Owner: the `courses` lead repository
-      (or InstituteOS) must publish a pinned checker; only then can an
-      `education` arm and a `gate` step be added.
+- [x] ✓ Added the offline `./run.sh contract` arm and CI `education contract`
+      step backed by `.github/scripts/check_education.py`; it validates
+      `education-contract.json` and every declared bundle against the vendored
+      `specs/education/schema.json` and the contract's coherence rules, so no
+      sibling `courses` checkout is required. README, AGENTS, run guide, and
+      validation guide document the exact command. Regression tests live in
+      `.github/scripts/tests/test_check_education.py`.
 - [x] ✓ The pin trailed the estate cutover (`v5.0.3`,
       `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`). On 2026-11-16 it moved to
       the cutover pin `v5.1.0` (`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`) in
@@ -97,10 +97,9 @@ scoped by severity:
       GNN 5.1.0: 1 model parsed, 0 parse failures, 22 serialized formats,
       1 valid file, 0 errors, 0 warnings, 21 parameters (unchanged), and
       `./run.sh docs`, `./run.sh tests` and `./run.sh gnn` pass locally.
-- [ ] `specs/` and `education-contract.json` are absent from the tables in
-      `docs/reference/repository-layout.md` and from `docs/README.md`; the `index` arm
-      covers Markdown only, so it does not report the gap. Owner: documentation
-      maintainer, in the next layout edit.
+- [x] ✓ `education-contract.json` and `specs/education/` are listed in
+      `docs/reference/repository-layout.md` and the education publication inputs
+      in `docs/README.md`; the `contract` arm now reads them directly.
 
 ### 2026-11-12 — regression test for the checker contract, pin validated first
 

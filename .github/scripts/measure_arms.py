@@ -43,6 +43,7 @@ ARMS: dict[str, tuple[list[str], str]] = {
         [PYTHON, "-m", "unittest", "discover", "-s", str(SCRIPTS / "tests")],
         "./run.sh tests",
     ),
+    "contract": ([PYTHON, str(SCRIPTS / "check_education.py")], "./run.sh contract"),
     "gnn": ([PYTHON, str(SCRIPTS / "check_gnn.py")], "./run.sh gnn"),
 }
 ALL_COMMAND = "./run.sh all"
@@ -229,15 +230,29 @@ def render(receipt: dict, baseline: dict) -> str:
     total = sum(
         row["seconds"] or 0.0
         for row in receipt["arms"]
-        if row["arm"] in ("docs", "tests", "gnn")
+        if row["arm"] in ("docs", "tests", "contract", "gnn")
     )
+    stale_arms = [
+        row["arm"]
+        for row in receipt["arms"]
+        if row["seconds"] is None or row["status"] != "ok"
+    ]
+    measured_line = (
+        f"Measured {receipt['measured']} on {receipt['host']}, Python {receipt['python']}: "
+        "one run of each arm with a reported time, no warm-up."
+    )
+    if stale_arms:
+        stale_list = ", ".join(f"`{arm}`" for arm in stale_arms)
+        measured_line += (
+            f" The receipt is stale for {stale_list}; run `./run.sh measure` to refresh it."
+        )
     lines += [
         "",
-        f"Measured {receipt['measured']} on {receipt['host']}, Python {receipt['python']}: "
-        "one run of each arm, no warm-up.",
+        measured_line,
         "",
-        f"The arms above sum to {total:.2f} s, and `./run.sh all` runs `docs`, `tests` and",
-        "`gnn` back to back. `setup` is provisioning, not a check, so it is not timed here.",
+        f"The timed individual arms sum to {total:.2f} s, and `./run.sh all` runs `docs`, `tests`,",
+        "`contract` and `gnn` back to back. `setup` is provisioning, not a check, so it is",
+        "not timed here.",
         "",
         "`setup` installs",
         "[`../.github/requirements-gate.txt`](../.github/requirements-gate.txt) and the",
