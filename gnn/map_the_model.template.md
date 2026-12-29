@@ -75,11 +75,20 @@ With the shipped numbers, `D = (0.4, 0.6)` and `A = ((0.85, 0.25), (0.15, 0.75))
    `(0.4 × 0.15, 0.6 × 0.75) = (0.06, 0.45)`, and `P(o = 1) = 0.51`, so
    `q ≈ (0.1176, 0.8824)`.
 
-Then read the second row of `Connections`. Action 0 re-reads the passage and
-drifts toward *rooted* with probability 0.85; action 1 moves on and drifts
-toward *floating* with probability 0.80. Ask what the category-theoretic account
-would say about those two moves as morphisms, and whether "action" there means
-what it means here.
+Now try a prediction. In `InitialParameterization`, read `B[next,previous,action]`
+by taking the first entry of **each** innermost pair for re-reading (action 0)
+and the second for moving on (action 1). Each column `B[:,s,u]` lists the
+probabilities of the next state in *(rooted, floating)* order.
+
+| Previous state | Re-read (0) | Move on (1) |
+| --- | --- | --- |
+| rooted | (0.85, 0.15) | (0.20, 0.80) |
+| floating | (0.15, 0.85) | (0.80, 0.20) |
+
+In this model, re-reading tends to keep the current state and moving on tends
+to switch it. Starting from *floating*, which move is more likely to make the
+notion *rooted*? Try the same question from *rooted*. What would your
+category-theoretic account say about those moves as morphisms?
 
 ### Paired exercise: reverse a noisy report
 
