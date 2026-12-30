@@ -71,9 +71,9 @@ A={
   (0.15, 0.75)
 }
 
-# Two study moves. B is stored as (next_state, previous_state, action); per-action
-# slices are column-stochastic: action 0 = re-read the passage (drift toward
-# rooted), action 1 = move on (drift toward floating).
+# B[next_state, previous_state, action]. Each innermost pair lists actions
+# (re-read, move on). In either state, re-reading keeps the state with
+# probability 0.85 and moving on switches it with probability 0.80.
 
 B={
   ( (0.85, 0.20), (0.15, 0.80) ),
@@ -99,11 +99,12 @@ Worked examples with this parameterization:
 - "reads smoothly" (o=0): q = (0.34, 0.15) / 0.49 = (0.6939, 0.3061)
 - "reads as noise" (o=1): q = (0.06, 0.45) / 0.51 = (0.1176, 0.8824)
 
-The transition component uses B[next,previous,action]. Action 0 re-reads and
-drifts toward rooted with probability 0.85; action 1 moves on and drifts toward
-floating with probability 0.80. For a chosen action u the predicted next-state
-belief is q_next = B[:,:,u] q; an actual next state is sampled according to
-P(s_next | s,u) = B[:,s,u]. Neutral C keeps this a perception exercise.
+For each action u, the columns of B[:,:,u] give P(s_next | s,u) = B[:,s,u]
+in (rooted, floating) order. Action 0 (re-read) keeps the previous state
+with probability 0.85. Action 1 (move on) switches states with probability
+0.80. For example, from floating, re-reading gives (0.15, 0.85) and moving
+on gives (0.80, 0.20). For a belief q, the prediction is q_next = B[:,:,u] q.
+The single-observation update above uses only A and D.
 
 ## Time
 
