@@ -11,7 +11,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-
 SCHEMA = "gnn-importer-pin/v1"
 REPOSITORY = "ActiveInferenceInstitute/Generalized_Notation_Notation"
 

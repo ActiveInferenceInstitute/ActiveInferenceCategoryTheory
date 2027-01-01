@@ -35,9 +35,10 @@ MODEL = ROOT / "gnn" / "learner_perception_model.md"
 def main() -> int:
     pin = gnn_pin_contract.load_pin(PIN)
     try:
-        from gnn import __version__
         from gnn.parsers.basic import parse_gnn_formal, validate_gnn_syntax
         from gnn.type_checker import GNNTypeChecker
+
+        from gnn import __version__
     except ImportError as exc:
         print(
             f"the pinned GNN parser is not installed ({exc}); run ./run.sh setup",
