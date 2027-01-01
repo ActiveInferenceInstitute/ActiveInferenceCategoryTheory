@@ -11,7 +11,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-
 SCRIPTS = Path(__file__).resolve().parents[1]
 PIN = SCRIPTS.parents[1] / ".github" / "gnn-pin.json"
 
